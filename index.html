@@ -1,0 +1,498 @@
+<title>掘り起こしテスト 結果報告</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<style>
+  :root{
+    --ink:#1a1f2b; --ink-2:#4a5266; --ink-3:#7c8496;
+    --bg:#ffffff; --bg-2:#f6f7f9; --bg-3:#eef0f4;
+    --line:#dfe3ea; --line-2:#c8cedb;
+    --navy:#1e3a5f; --navy-soft:#e8eef6;
+    --accent:#c2703d; --accent-soft:#fbf0e7;
+    --good:#2f7a55; --good-soft:#e7f4ed;
+    --warn:#b3453f; --warn-soft:#fbeceb;
+    --max:940px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,"Noto Sans JP",sans-serif;
+    font-size:15px; line-height:1.85; letter-spacing:.01em;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px 100px}
+
+  /* ---------- header ---------- */
+  .head{border-bottom:3px solid var(--navy); padding:52px 0 22px; margin-bottom:44px}
+  .eyebrow{font-size:12px; letter-spacing:.16em; color:var(--accent); font-weight:700; margin-bottom:14px}
+  h1{font-size:29px; line-height:1.4; margin:0 0 18px; font-weight:700; letter-spacing:.01em}
+  .meta{display:flex; flex-wrap:wrap; gap:8px 26px; font-size:13px; color:var(--ink-3)}
+  .meta b{color:var(--ink-2); font-weight:600}
+
+  /* ---------- conclusion ---------- */
+  .conc{background:var(--navy); color:#fff; border-radius:4px; padding:34px 36px; margin-bottom:16px}
+  .conc-label{font-size:11px; letter-spacing:.2em; opacity:.72; font-weight:700; margin-bottom:16px}
+  .conc h2{font-size:23px; line-height:1.55; margin:0 0 20px; font-weight:700; color:#fff}
+  .conc p{margin:0 0 12px; font-size:14.5px; line-height:1.9; color:rgba(255,255,255,.9)}
+  .conc p:last-child{margin-bottom:0}
+  .conc strong{color:#fff; font-weight:700; border-bottom:1px solid rgba(255,255,255,.45); padding-bottom:1px}
+
+  .conc-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:52px}
+  .cc{border:1px solid var(--line); border-radius:4px; padding:20px 22px; background:var(--bg-2)}
+  .cc .t{font-size:11.5px; font-weight:700; letter-spacing:.06em; color:var(--ink-3); margin-bottom:8px}
+  .cc .v{font-size:27px; font-weight:700; line-height:1.2; margin-bottom:6px}
+  .cc .n{font-size:12.5px; color:var(--ink-2); line-height:1.7}
+  .cc.w .v{color:var(--warn)} .cc.g .v{color:var(--good)} .cc.a .v{color:var(--accent)}
+
+  /* ---------- sections ---------- */
+  section{margin-bottom:58px}
+  h2{font-size:20px; font-weight:700; margin:0 0 8px; letter-spacing:.01em}
+  .lead{color:var(--ink-2); font-size:14px; margin:0 0 26px; line-height:1.85}
+  h3{font-size:15.5px; font-weight:700; margin:34px 0 10px; padding-left:12px; border-left:3px solid var(--accent)}
+  p{margin:0 0 14px}
+
+  /* ---------- funnel ---------- */
+  .fn{border:1px solid var(--line); border-radius:4px; overflow:hidden}
+  .fn-row{display:grid; grid-template-columns:190px 1fr 118px; align-items:center;
+          gap:16px; padding:15px 22px; border-bottom:1px solid var(--line)}
+  .fn-row:last-child{border-bottom:0}
+  .fn-row.end{background:var(--warn-soft)}
+  .fn-l{font-size:13.5px; font-weight:600}
+  .fn-l small{display:block; font-weight:400; color:var(--ink-3); font-size:11.5px; margin-top:2px}
+  .fn-bar{background:var(--bg-3); border-radius:2px; height:26px; position:relative; overflow:hidden}
+  .fn-bar i{position:absolute; inset:0 auto 0 0; background:var(--navy); border-radius:2px; display:block}
+  .fn-row.end .fn-bar i{background:var(--warn)}
+  .fn-v{text-align:right; font-size:14px; font-weight:700; font-variant-numeric:tabular-nums}
+  .fn-v small{display:block; font-weight:400; color:var(--ink-3); font-size:11.5px}
+
+  /* ---------- breakdown ---------- */
+  .brk{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:14px 0}
+  .brk-i{border:1px solid var(--line); border-radius:4px; padding:18px 18px 16px; background:var(--bg-2)}
+  .brk-i.hot{border-color:var(--accent); background:var(--accent-soft)}
+  .brk-v{font-size:26px; font-weight:700; line-height:1.1; color:var(--navy); font-variant-numeric:tabular-nums}
+  .brk-v span{font-size:13px; margin-left:2px}
+  .brk-i.hot .brk-v{color:var(--accent)}
+  .brk-t{font-size:13px; font-weight:700; margin:8px 0 5px; line-height:1.5}
+  .brk-n{font-size:11.5px; color:var(--ink-3); line-height:1.65}
+
+  /* ---------- findings ---------- */
+  .find{border:1px solid var(--line); border-left:4px solid var(--accent);
+        border-radius:0 4px 4px 0; padding:22px 26px; margin-bottom:14px; background:var(--bg-2)}
+  .find .no{font-size:11px; font-weight:700; letter-spacing:.14em; color:var(--accent); margin-bottom:7px}
+  .find h4{font-size:16.5px; margin:0 0 11px; font-weight:700; line-height:1.55}
+  .find p{font-size:14px; color:var(--ink-2); margin:0 0 10px}
+  .find p:last-child{margin-bottom:0}
+
+  /* ---------- tables ---------- */
+  .scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse; width:100%; font-size:13.5px; min-width:520px}
+  th,td{padding:11px 14px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+  th{background:var(--bg-3); font-weight:700; font-size:12.5px; white-space:nowrap}
+  td.n{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+  tr.hl td{background:var(--accent-soft)}
+  .tag{display:inline-block; font-size:11px; font-weight:700; padding:2px 9px;
+       border-radius:2px; white-space:nowrap}
+  .tag.list{background:var(--warn-soft); color:var(--warn)}
+  .tag.flow{background:var(--navy-soft); color:var(--navy)}
+  .tag.na{background:var(--bg-3); color:var(--ink-3)}
+
+  /* ---------- cause split ---------- */
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .box{border:1px solid var(--line); border-radius:4px; padding:22px 24px}
+  .box.list{border-top:3px solid var(--warn)}
+  .box.flow{border-top:3px solid var(--navy)}
+  .box h4{margin:0 0 4px; font-size:16px; font-weight:700}
+  .box .sub{font-size:12.5px; color:var(--ink-3); margin-bottom:16px}
+  .box ul{margin:0; padding-left:18px}
+  .box li{font-size:13.5px; margin-bottom:11px; color:var(--ink-2); line-height:1.75}
+  .box li b{color:var(--ink)}
+  .note{background:var(--bg-2); border:1px solid var(--line); border-radius:4px;
+        padding:18px 22px; font-size:13.5px; color:var(--ink-2); margin-top:14px}
+  .note b{color:var(--ink)}
+
+  /* ---------- actions ---------- */
+  .act{border:1px solid var(--line); border-radius:4px; padding:20px 24px; margin-bottom:11px;
+       display:grid; grid-template-columns:44px 1fr; gap:20px; align-items:start}
+  .act .rk{font-size:22px; font-weight:700; color:var(--accent); line-height:1.3;
+           font-variant-numeric:tabular-nums}
+  .act h4{margin:0 0 8px; font-size:16px; font-weight:700; line-height:1.5}
+  .act p{margin:0 0 8px; font-size:13.5px; color:var(--ink-2)}
+  .act p:last-child{margin-bottom:0}
+  .act .why{font-size:12.5px; color:var(--ink-3); padding-top:9px; border-top:1px dashed var(--line-2)}
+  .act .why b{color:var(--ink-2)}
+
+  /* ---------- next ---------- */
+  .next{background:var(--navy-soft); border-radius:4px; padding:30px 34px}
+  .next h3{border-left-color:var(--navy); margin-top:0}
+  .next ol{margin:0; padding-left:22px}
+  .next li{font-size:14px; margin-bottom:13px; line-height:1.8}
+  .next li b{font-weight:700}
+
+  footer{margin-top:60px; padding-top:22px; border-top:1px solid var(--line);
+         font-size:12px; color:var(--ink-3); line-height:1.9}
+
+  @media (max-width:760px){
+    .wrap{padding:0 18px 70px}
+    h1{font-size:23px}
+    .conc{padding:26px 22px} .conc h2{font-size:19px}
+    .conc-grid{grid-template-columns:1fr; margin-bottom:40px}
+    .split{grid-template-columns:1fr}
+    .brk{grid-template-columns:1fr 1fr}
+    .fn-row{grid-template-columns:1fr; gap:8px; padding:14px 16px}
+    .fn-bar{height:20px} .fn-v{text-align:left}
+    .fn-v small{display:inline; margin-left:8px}
+    .act{grid-template-columns:1fr; gap:8px}
+  }
+  @media print{
+    body{font-size:12px}
+    .wrap{max-width:none; padding:0}
+    section{break-inside:avoid; margin-bottom:30px}
+    .conc{background:#1e3a5f !important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    .act,.find,.box{break-inside:avoid}
+  }
+</style>
+
+<div class="wrap">
+
+<div class="head">
+  <div class="eyebrow">LINE 施策テスト 結果報告</div>
+  <h1>既存友だちへの掘り起こしステップ配信<br>テスト結果のご報告</h1>
+  <div class="meta">
+    <span><b>提出先</b>　ラホーム不動産 御中</span>
+    <span><b>作成</b>　株式会社O-en</span>
+    <span><b>報告日</b>　2026年8月16日</span>
+    <span><b>対象</b>　既存（休眠）友だち 146名</span>
+  </div>
+</div>
+
+<!-- ============ 結論 ============ -->
+<div class="conc">
+  <div class="conc-label">結 論</div>
+  <h2>オンライン面談の実施は0件でした。<br>主な要因は、今回の対象リストに<br>現時点での引越し需要が少なかったことです。</h2>
+  <p>146名に配信し、反応があったのは16名（11.0%）。<strong>約9割の方は反応されませんでした。</strong>反応された方についても、その多くは1〜2回のタップにとどまっています。</p>
+  <p style="margin-top:22px;margin-bottom:10px;font-weight:700;font-size:13px;letter-spacing:.06em;opacity:.8">反応されなかった理由は、次の2点と考えています。</p>
+  <div style="background:rgba(255,255,255,.09);border-radius:3px;padding:20px 24px;margin-bottom:18px">
+    <p style="margin-bottom:14px"><strong style="border:0">理由① 対象リストに、現時点での引越し需要が少なかった</strong><br>
+    アンケートにご回答いただいた4名のうち、3名が「今は家を探していない」、1名が「自分なりに家を探している」というお答えでした。件数は少ないものの、対象リストの状態を直接示す唯一の手がかりです。</p>
+    <p style="margin-bottom:0"><strong style="border:0">理由② 配信設計上、ご状況の確認を最初に行うべきだった</strong><br>
+    今回は全員に同じ内容をお送りしました。その結果、<b>引越しをご検討中でない方にもコラム記事をお送りすることになり</b>、記事の反応が伸びなかったと考えられます。最初にご状況を伺って配信を分けていれば、この取りこぼしは防げました。</p>
+  </div>
+  <p>つまり配信設計の課題は「設計が良ければ成果が出た」という性質のものではなく、<strong>需要のある方とない方を、早い段階で分けられていなかった</strong>という点にあります。改善策の1番目は、まさにこの変更です。</p>
+  <p>今回のテストで得られた最大の価値は、<strong>休眠リストの現状が数字で明らかになったこと</strong>だと考えています。次回はこの結果を踏まえ、対象と設計の両方を変えて検証します。</p>
+</div>
+
+<div class="conc-grid">
+  <div class="cc a">
+    <div class="t">反応した方</div>
+    <div class="v">16<span style="font-size:15px">名</span></div>
+    <div class="n">146名中 11.0%<br>約9割は反応なし</div>
+  </div>
+  <div class="cc a">
+    <div class="t">予約ボタンのタップ</div>
+    <div class="v">4<span style="font-size:15px">名</span></div>
+    <div class="n">146名中 2.7%<br>興味の入口までは到達</div>
+  </div>
+  <div class="cc w">
+    <div class="t">オンライン面談の実施</div>
+    <div class="v">0<span style="font-size:15px">件</span></div>
+    <div class="n">今回の最終成果<br>実施まで至らず</div>
+  </div>
+</div>
+
+<!-- ============ 数字 ============ -->
+<section>
+  <h2>1. 数字で見た全体の流れ</h2>
+  <p class="lead">配信そのものは全員に正常に届いています。落ちているのは、届いた後の行動です。</p>
+
+  <div class="fn">
+    <div class="fn-row">
+      <div class="fn-l">配信到達<small>対象となった既存友だち</small></div>
+      <div class="fn-bar"><i style="width:100%"></i></div>
+      <div class="fn-v">146名<small>100%</small></div>
+    </div>
+    <div class="fn-row">
+      <div class="fn-l">ステップ完走<small>最後の配信まで届いた方</small></div>
+      <div class="fn-bar"><i style="width:100%"></i></div>
+      <div class="fn-v">146名<small>100%</small></div>
+    </div>
+    <div class="fn-row">
+      <div class="fn-l">何らかの反応<small>タップ・記事閲覧・アンケート回答</small></div>
+      <div class="fn-bar"><i style="width:11%"></i></div>
+      <div class="fn-v">16名<small>11.0%</small></div>
+    </div>
+    <div class="fn-row">
+      <div class="fn-l">アンケート回答<small>1タップ形式の3択</small></div>
+      <div class="fn-bar"><i style="width:2.7%"></i></div>
+      <div class="fn-v">4名<small>2.7%</small></div>
+    </div>
+    <div class="fn-row">
+      <div class="fn-l">予約ボタンのタップ<small>面談・相談の予約系ボタン</small></div>
+      <div class="fn-bar"><i style="width:2.7%"></i></div>
+      <div class="fn-v">4名<small>2.7%</small></div>
+    </div>
+    <div class="fn-row end">
+      <div class="fn-l">オンライン面談の実施<small>最終成果</small></div>
+      <div class="fn-bar"><i style="width:0"></i></div>
+      <div class="fn-v">0件<small>0%</small></div>
+    </div>
+  </div>
+
+  <h3>反応があった16名の内訳</h3>
+  <p>反応の中身を種類別に分けると、次のようになります。重複はなく、合計で16名です。</p>
+
+  <div class="brk">
+    <div class="brk-i">
+      <div class="brk-v">4<span>名</span></div>
+      <div class="brk-t">コラム記事のみ</div>
+      <div class="brk-n">記事は読んだが、オファーには反応せず</div>
+    </div>
+    <div class="brk-i">
+      <div class="brk-v">4<span>名</span></div>
+      <div class="brk-t">オファー期のボタンのみ</div>
+      <div class="brk-n">記事は読まずに、面談のご案内に反応</div>
+    </div>
+    <div class="brk-i hot">
+      <div class="brk-v">1<span>名</span></div>
+      <div class="brk-t">記事とオファーの両方</div>
+      <div class="brk-n">記事を読み、かつオファーにも反応</div>
+    </div>
+    <div class="brk-i">
+      <div class="brk-v">7<span>名</span></div>
+      <div class="brk-t">メニュー・アンケートのみ</div>
+      <div class="brk-n">1〜2回のタップにとどまる</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>ここが今回の重要な点です。</b>記事とオファーの<b>両方に反応された方は1名のみ</b>でした。記事を読まれた方とオファーに反応された方は、ほぼ別々の方々です。詳細は次章「発見01」でご説明します。
+  </div>
+
+  <div class="note">
+    <b>補足：</b>集計からは、弊社および御社関係者のアカウント6件を除外しています。関係者を含めた場合、予約ボタンのタップは7名となりますが、実態を正しく把握するため除外した数字で報告しています。
+  </div>
+</section>
+
+<!-- ============ 発見 ============ -->
+<section>
+  <h2>2. データから分かった3つのこと</h2>
+  <p class="lead">今回のテストで、次の設計を決めるうえで重要な事実が3つ見つかりました。</p>
+
+  <div class="find">
+    <div class="no">発見 01</div>
+    <h4>予約ボタンを押した4名は、コラム記事を1本も読んでいませんでした</h4>
+    <p>逆に、記事を読んだ5名からは予約ボタンのタップが1件も出ていません。つまり<b>「記事を読んだ方」と「予約ボタンを押した方」が、まったく別の方々</b>だったということです。</p>
+    <p>ここから言えるのは、<b>記事は全員にお送りするものではない</b>ということです。今すぐお部屋をお探しの方は、記事を読まずに直接ご予約に進まれます。一方で記事は、まだ動き出していない方の考え方を変えるための道具です。この2つを分けずに全員へ一律にお送りしていたことが、双方の取りこぼしにつながりました。</p>
+    <p>あわせて、<b>ご予約いただいた方には、面談当日までのリマインド配信の中で記事をお読みいただく</b>使い方が有効と考えます。ご予約から当日までの間の離脱防止に直接効きます。</p>
+  </div>
+
+  <div class="find">
+    <div class="no">発見 02</div>
+    <h4>入力フォームは0件、1タップの選択式は4件でした</h4>
+    <p>登録直後にお送りしている「希望条件フォーム（約30秒）」は、<b>146名から1件も回答がありませんでした</b>。リマインドをタップした方は3名いらっしゃったので、開いてはいるものの、入力までは進んでいません。</p>
+    <p>一方、配信後半でお送りした「1タップで選ぶだけ」の3択には4件の回答がありました。<b>入力を伴うフォームは負担が大きく、タップ形式のほうが格段に答えていただきやすい</b>ことがはっきりしました。</p>
+    <p>したがって、今後お客様のご状況（今お部屋を探しているか／自分なりに探しているか／今は探していないか）を判別するアンケートは、<b>すべてタップ形式で設置します。</b></p>
+  </div>
+
+  <div class="find">
+    <div class="no">発見 03</div>
+    <h4>アンケートに答えた4名のうち、3名が「今は家を探していない」でした</h4>
+    <p>さらに、選択肢のひとつである「何から始めればいいか迷い中」——オンライン面談の最も中心的な対象となる方——を選んだ方は<b>0名</b>でした。</p>
+    <p>回答数が4件と少ないため、146名全体を代表する数字とは言えません。ただし方向性としては、<b>今回の対象リストに現時点での引越し需要が薄かった</b>ことを示しています。</p>
+  </div>
+</section>
+
+<!-- ============ 原因 ============ -->
+<section>
+  <h2>3. 原因の切り分け</h2>
+  <p class="lead">今回の結果を「リスト側の要因」と「配信設計側の要因」に分けて整理しました。<b>成果が0件だったことの主な要因はリスト側にあります。</b>配信設計側の課題は、成果を左右したというより「判断を遅らせた」性質のもので、次回に向けた改善対象です。</p>
+
+  <div class="split">
+    <div class="box list">
+      <h4>リスト側の要因　<span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:2px;background:#fbeceb;color:#b3453f;vertical-align:middle">主 因</span></h4>
+      <div class="sub">対象となった方々の状況によるもの</div>
+      <ul>
+        <li><b>現時点での引越し需要が薄い。</b>アンケート回答の4分の3が「今は家を探していない」と自己申告</li>
+        <li><b>反応が浅い。</b>反応された16名のうち14名は、1〜2回の反応にとどまっています</li>
+        <li><b>予約タップの半数は反射的な反応。</b>4名のうち2名は、最終日の「期限＋特典」のみに反応しており、面談そのものへの関心とは考えにくい</li>
+      </ul>
+    </div>
+    <div class="box flow">
+      <h4>配信設計側の要因　<span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:2px;background:#e8eef6;color:#1e3a5f;vertical-align:middle">改善対象</span></h4>
+      <div class="sub">成果を左右したというより、判断を遅らせたもの</div>
+      <ul>
+        <li><b>記事とお申し込みがつながっていない。</b>記事を読まれた方から予約が0件（発見01）</li>
+        <li><b>需要の確認が遅すぎる。</b>「今どういう状況か」を伺うのが配信の後半だったため、需要のある方を早期に見つけられませんでした</li>
+        <li><b>入口の負担が大きい。</b>最初にお送りするのが入力フォームだったため、第一関門で全員が止まっています（発見02）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>正直に申し上げる点として、</b>今回のデータだけでは判定できない項目もあります。記事の閲覧率（2.7%）が業界水準として高いのか低いのか、記事が読まれなかったのは「内容」の問題か「そもそも需要がなかった」からかは、比較対象となる新規流入のデータがないため切り分けられません。次回のテストで併せて検証します。
+  </div>
+</section>
+
+<!-- ============ 発信別 ============ -->
+<section>
+  <h2>4. 発信ごとの反応</h2>
+  <p class="lead">どの発信が反応を取れたかを整理しました。今後の制作の優先順位を決める材料になります。</p>
+
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>発信</th><th class="n">配信到達</th><th class="n">タップ</th><th class="n">最後まで閲覧</th><th>評価</th></tr>
+      </thead>
+      <tbody>
+        <tr class="hl">
+          <td>コラム記事① 不動産業界の仕組み</td>
+          <td class="n">146</td><td class="n">4</td><td class="n">0</td>
+          <td>最も入口で反応を取れた発信。ただし読み切られていません</td>
+        </tr>
+        <tr>
+          <td>コラム記事② 悪質な営業手法</td>
+          <td class="n">146</td><td class="n">4 <span style="font-size:10px;color:#7c8496">※1</span></td><td class="n">1</td>
+          <td>①と役割が重複しています</td>
+        </tr>
+        <tr>
+          <td>コラム記事③ お客様事例</td>
+          <td class="n">146</td><td class="n">0</td><td class="n">1</td>
+          <td>3本目まで関心が持続していません</td>
+        </tr>
+        <tr>
+          <td>オファーページ（面談のご案内）</td>
+          <td class="n">146</td><td class="n">0</td><td class="n">—</td>
+          <td>全員に届いていますが、ボタンが押されていません</td>
+        </tr>
+        <tr>
+          <td>リッチメニュー（登録時）</td>
+          <td class="n">146</td><td class="n">9</td><td class="n">—</td>
+          <td>4ボタン合計の延べ数。反応が分散しており、決め手が絞れていません</td>
+        </tr>
+        <tr>
+          <td>リッチメニュー（オファー期）</td>
+          <td class="n">146</td><td class="n">3</td><td class="n">—</td>
+          <td>「スタッフを見る」2件・「よくある質問」1件。予約ボタンは0件</td>
+        </tr>
+        <tr>
+          <td>リッチメニュー（面談確定後・潜在層向け）</td>
+          <td class="n">146</td><td class="n">0</td><td class="n">—</td>
+          <td>該当する方が発生しなかったため、稼働していません</td>
+        </tr>
+        <tr class="hl">
+          <td>オファー最終日の訴求（期限・特典）</td>
+          <td class="n">146</td><td class="n">2</td><td class="n">—</td>
+          <td>唯一2件の予約タップが発生。ただし実施には至っていません</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">
+    <b>※1</b>　コラム記事②のタップは、集計データ上は3件ですが、全配信の到達後にブロックされた方1名分を加えて4件としています。最後まで配信が届いた方の反応は、成果として計上する方針です。
+  </div>
+</section>
+
+<!-- ============ 改善策 ============ -->
+<section>
+  <h2>5. 改善のご提案</h2>
+  <p class="lead">効果と実施のしやすさから、優先順位をつけてご提案します。上位3つは、御社の営業工数をほとんど増やさずに実施できます。</p>
+
+  <div class="act">
+    <div class="rk">1</div>
+    <div>
+      <h4>「今どういう状況か」を、登録直後に1タップで伺う</h4>
+      <p>現在は配信の後半でお伺いしていますが、これを<b>最初にお送りする</b>形に変更します。入力は不要で、4つの選択肢から1つ選んでいただくだけです。</p>
+      <p>「1ヶ月以内に引っ越したい」／「3ヶ月以内」／「半年〜未定」／「今は予定がない」の4択とし、それぞれに合わせた配信に振り分けます。<b>お急ぎの方には記事をお送りせず、その日のうちに面談のご案内をします。</b></p>
+      <div class="why"><b>根拠：</b>今回、お急ぎの方を4日間お待たせする設計になっていました。また「今は予定がない」方にも4日間配信を続けており、双方にとって無駄が生じていました。</div>
+    </div>
+  </div>
+
+  <div class="act">
+    <div class="rk">2</div>
+    <div>
+      <h4>最初にお送りするものを、フォームから1タップに変える</h4>
+      <p>希望条件フォームは、登録直後ではなく<b>「引越し予定あり」と回答された方にのみ</b>お送りします。内覧チェックリストのプレゼントも、1タップに答えた時点でお渡しする形に変更します。</p>
+      <div class="why"><b>根拠：</b>フォーム回答0件に対し、1タップは4件（発見02）。現在、チェックリストは条件を満たす方がいないため、1件も配布できていません。</div>
+    </div>
+  </div>
+
+  <div class="act">
+    <div class="rk">3</div>
+    <div>
+      <h4>コラム記事は全員にお送りせず、ご状況に応じて出し分ける</h4>
+      <p>記事を「本数を減らすもの」ではなく<b>「必要な方にだけお届けするもの」</b>として位置づけ直します。1番目の1タップアンケートの回答に応じて、次のように分けます。</p>
+      <table style="min-width:auto;margin:12px 0 14px">
+        <tr><td style="width:38%;font-weight:700;background:#f6f7f9">今すぐ探している方</td>
+            <td><b>記事はお送りしません。</b>お急ぎの方用のリッチメニューに切り替え、そのままご相談へ進んでいただきます</td></tr>
+        <tr><td style="font-weight:700;background:#f6f7f9">自分なりに探している方</td>
+            <td>記事をお送りします。<b>ご自身だけで探し進めた場合に起こりやすいこと</b>を知っていただくのが目的です</td></tr>
+        <tr><td style="font-weight:700;background:#f6f7f9">今は探していない方</td>
+            <td>記事をお送りします。<b>お部屋探しはプロに任せられる</b>という選択肢を持っていただくのが目的です</td></tr>
+      </table>
+      <p>記事の役割は「情報提供」ではなく<b>「お客様の判断の前提を変えること」</b>です。すでに動き出している方にはその必要がなく、まだ動いていない方にこそ効きます。</p>
+      <div class="why"><b>根拠：</b>ご予約いただいた4名は記事を1本も読まれていません（発見01）。一方で記事を開いた方は最後まで読まれていない（閲覧完了0〜1件）ため、記事そのものの構成も見直します。</div>
+    </div>
+  </div>
+
+  <div class="act">
+    <div class="rk">4</div>
+    <div>
+      <h4>お急ぎの方には、専用のリッチメニューをお出しする</h4>
+      <p>今回、記事を経由せずリッチメニューから直接ご予約まで進まれた方が実際にいらっしゃいました。<b>今回で唯一、きれいにつながった経路です。</b></p>
+      <p>「今すぐ探している」とご回答いただいた方には、<b>お急ぎの方専用のリッチメニューに切り替えます。</b>ボタン数も絞り込み、迷わず進めるようにします。あわせてボタン名も「相談する」から「条件を送るだけ」「空き枠を見る」といった、行動しやすい表現に変更します。</p>
+      <div class="why"><b>根拠：</b>予約された4名全員が記事を読まれていません（発見01）。記事を読まない方向けの経路を主軸に据え直す必要があります。</div>
+    </div>
+  </div>
+
+  <div class="act">
+    <div class="rk">5</div>
+    <div>
+      <h4>面談特典を「相談の中身の前借り」に変更する<span style="font-size:11px;font-weight:700;padding:2px 9px;border-radius:2px;background:#fbf0e7;color:#c2703d;margin-left:8px;vertical-align:middle">要ご相談</span></h4>
+      <p>現在の特典は面談の内容と直接関係がないため、特典目当ての反応にとどまりやすい構造です。<b>ご相談いただかないと手に入らないもの</b>——ご条件に合わせた非公開物件3件のピックアップ、初期費用シミュレーション、家賃交渉の余地診断——に差し替えます。</p>
+      <p>また「3日間限定」は、お客様側から見て締切の理由が分かりにくいため、<b>「今週の相談枠は残り◯枠」</b>という実際の稼働に基づく形に変更することをご提案します。</p>
+      <div class="why"><b>根拠：</b>最終日の「期限＋特典」で2件の予約タップが発生しましたが、実施は0件。反応は取れても、面談への動機にはなっていません。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 計測 ============ -->
+<section>
+  <h2>6. 計測状況と、次回に向けた追加</h2>
+  <p class="lead">現在すでに取得できているものと、次回に向けて追加するものを整理しました。</p>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>計測ポイント</th><th>現在</th><th>次回</th></tr></thead>
+      <tbody>
+        <tr><td>予約ボタンのタップ</td><td><span class="tag flow">取得済</span></td><td>継続</td></tr>
+        <tr><td>予約フォームの表示</td><td><span class="tag na">取得不可</span></td><td>LINE外のページのため取得できません</td></tr>
+        <tr><td>予約フォームの送信完了</td><td><span class="tag flow">取得済</span></td><td>継続（今回は0件でした）</td></tr>
+        <tr class="hl"><td>オンライン面談の実施</td><td><span class="tag na">未取得</span></td><td><b>追加（成果指標そのもの）</b></td></tr>
+        <tr class="hl"><td>記事の読了率</td><td><span class="tag na">要検証</span></td><td><b>計測が正しく動作しているか確認のうえ、50%／100%の2点で取得</b></td></tr>
+        <tr class="hl"><td>ブロック率</td><td><span class="tag na">集計外</span></td><td><b>追加（CSV出力に含まれないため、別途取得します）</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 次のステップ ============ -->
+<section>
+  <div class="next">
+    <h3>次のステップのご提案</h3>
+    <ol>
+      <li><b>改善策1〜4を実施します。</b>いずれも文言・設定の変更が中心で、御社の営業工数はほとんど発生しません。</li>
+      <li><b>同じ休眠リストへの再配信は行いません。</b>今回のアンケート結果から、現時点で引越しをご検討中の方が少ないと判断されるためです。短期間での再配信は、ブロックのリスクだけが残ります。</li>
+      <li><b>改善後の導線は、Instagram等からの新規のご登録者で検証します。</b>新規の方は「今まさに探している」比率が高いため、導線の良し悪しを正しく判断できます。</li>
+      <li><b>休眠リストへは、中長期の情報提供に切り替えます。</b>更新月の2ヶ月前や繁忙期（1月・9月）の直前など、お客様側にきっかけがあるタイミングでご案内する形が有効と考えます。</li>
+      <li><b>Instagram（リール）からLINEへの接続方法を、あらためて検討させてください。</b>これまでLINEにご登録いただいた方の多くは、物件情報をお求めになって登録されています。一方で現在のLINE配信では物件情報をお出ししない運用となっており、<b>ご登録時の期待と、配信内容の間にずれが生じている可能性</b>があります。今回、記事の反応が伸びなかった一因とも考えられます。物件情報の扱いを含め、次回お打ち合わせでご相談させてください。</li>
+      <li><b>改善策5（特典と締切の設計）は、御社とのご相談が必要です。</b>非公開物件のピックアップや初期費用シミュレーションの実施可否について、次回お打ち合わせでご意見をいただければと思います。</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  本報告書は、エルメ（L Message）から出力したタグデータ152名分をもとに、弊社および御社関係者のアカウント6件を除外した146名を有効母数として集計したものです。<br>
+  ※ 配信開始後にブロックされた方は、CSV出力の対象外となるため本集計には含まれておりません。したがって実際の配信対象数は、本報告書の母数より多くなります。<br>
+  集計対象期間中、オンライン面談の実施実績は発生しておりません。個人が特定される情報は本報告書には掲載しておりません。<br><br>
+  株式会社O-en ／ 2026年8月16日
+</footer>
+
+</div>
