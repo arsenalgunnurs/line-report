@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>年末年始 LINE配信のご提案</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<style>
+  :root{
+    --ink:#1f1f1d; --ink2:#4a5266; --ink3:#86899a;
+    --bg:#fff; --bg2:#f7f8fa; --line:#e2e1dc;
+    --navy:#1e3a5f; --navy-s:#e9eef6;
+    --blue:#1f6fd6; --blue-s:#e6f0fb;
+    --orange:#c2703d; --orange-s:#fcf1e8;
+    --gray-s:#eef0f3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+    font-size:15px;line-height:1.9;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:0 26px 80px}
+
+  .head{border-bottom:3px solid var(--navy);padding:48px 0 20px;margin-bottom:34px}
+  .eyebrow{font-size:12px;letter-spacing:.16em;color:var(--orange);font-weight:700;margin-bottom:12px}
+  h1{font-size:26px;line-height:1.5;margin:0 0 16px;font-weight:700}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:13px;color:var(--ink3)}
+  .meta b{color:var(--ink2);font-weight:600}
+
+  .intro{background:var(--navy);color:#fff;border-radius:5px;padding:26px 30px;margin-bottom:44px}
+  .intro h2{font-size:19px;line-height:1.65;margin:0;color:#fff;font-weight:700}
+
+  h2.sec{font-size:20px;font-weight:700;margin:0 0 8px}
+  .lead{color:var(--ink2);font-size:14px;margin:0 0 28px}
+
+  /* ===== フロー ===== */
+  .step{display:grid;grid-template-columns:70px 1fr;gap:20px;position:relative;padding-bottom:28px}
+  .step:not(:last-child)::before{content:"";position:absolute;left:34px;top:62px;bottom:0;
+    width:2px;background:var(--line)}
+  .no{width:70px;height:62px;display:flex;align-items:center;justify-content:center;
+    flex-direction:column;background:var(--navy);color:#fff;border-radius:6px;
+    font-weight:700;font-size:11px;line-height:1.35;position:relative;z-index:1}
+  .no b{font-size:20px;display:block}
+  .step.cut .no{background:#9aa0ae}
+  .step.hot .no{background:var(--orange)}
+  .body{padding-top:3px;min-width:0}
+  .body h3{margin:0 0 6px;font-size:17px;font-weight:700;line-height:1.5}
+  .who{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 11px;
+    border-radius:3px;background:var(--navy-s);color:var(--navy);margin-bottom:10px}
+  .step.cut .who{background:var(--gray-s);color:#6e7383}
+  .step.hot .who{background:var(--orange-s);color:var(--orange)}
+  .body p{margin:0 0 10px;font-size:14px;color:var(--ink2);line-height:1.85}
+  .body p:last-child{margin-bottom:0}
+
+  /* ===== スマホモック＋分岐 ===== */
+  .mockrow{display:grid;grid-template-columns:286px 1fr;gap:26px;align-items:start;margin-top:16px}
+  .phone{background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .phone-hd{font-size:12.5px;font-weight:700;color:var(--ink2);text-align:center;
+    padding:4px 0 9px;border-bottom:1px solid var(--line);margin-bottom:10px}
+  .talk{background:#8fb2d9;border-radius:12px;padding:14px 11px}
+  .row{display:flex;gap:7px;align-items:flex-start}
+  .ava{width:30px;height:30px;border-radius:50%;background:#fff;flex:0 0 30px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:700;color:var(--navy)}
+  .card{background:#fff;border-radius:14px;overflow:hidden;width:214px}
+  .card-b{font-size:12px;line-height:1.7;padding:12px 13px;white-space:pre-line}
+  .card-q{font-size:12.5px;font-weight:700;line-height:1.5;padding:0 13px 12px}
+  .opt{border-top:1px solid #eceef1;padding:11px 13px;font-size:12.5px;
+    text-align:center;color:var(--blue);font-weight:600}
+  .opt.on{color:var(--orange);background:var(--orange-s)}
+  .cap{font-size:11.5px;color:var(--ink3);text-align:center;margin-top:9px}
+
+  .branch{padding-top:4px}
+  .btitle{font-size:12px;font-weight:700;color:var(--ink3);letter-spacing:.08em;margin-bottom:12px}
+  .bitem{border-radius:6px;padding:16px 18px;margin-bottom:11px;border:1px solid var(--line)}
+  .bitem.go{background:var(--orange-s);border-color:#e8c7a9}
+  .bitem.stop{background:var(--bg2)}
+  .bchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+  .bchips span{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;
+    background:#fff;border:1px solid var(--line)}
+  .bitem.go .bchips span{color:var(--orange);border-color:#e0b793}
+  .bitem.stop .bchips span{color:#6e7383}
+  .barrow{font-size:14px;font-weight:700}
+  .bitem.go .barrow{color:var(--orange)}
+  .bitem.stop .barrow{color:#6e7383}
+  .bnote{font-size:12.5px;color:var(--ink2);line-height:1.75;margin-top:6px}
+
+  .budget{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .budget span{border:1px solid var(--line);background:#fff;border-radius:999px;
+    padding:5px 15px;font-size:12.5px;color:var(--blue);font-weight:600}
+
+  footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--ink3);line-height:1.9}
+
+  @media(max-width:760px){
+    .wrap{padding:0 16px 56px} h1{font-size:21px}
+    .intro{padding:20px 18px} .intro h2{font-size:16.5px}
+    .mockrow{grid-template-columns:1fr;gap:18px}
+    .phone{max-width:286px}
+    .step{grid-template-columns:52px 1fr;gap:13px}
+    .no{width:52px;height:52px} .no b{font-size:17px}
+    .step:not(:last-child)::before{left:25px;top:52px}
+  }
+  @media print{ .wrap{max-width:none;padding:0} .step{break-inside:avoid}
+    .intro{background:#1e3a5f !important;-webkit-print-color-adjust:exact;print-color-adjust:exact} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="head">
+  <div class="eyebrow">年末年始 LINE配信のご提案</div>
+  <h1>お引っ越しを検討中の方を見つけて、<br>営業ご担当者におつなぎします</h1>
+  <div class="meta">
+    <span><b>ご提出先</b>　ラホーム不動産 御中</span>
+    <span><b>作成</b>　株式会社O-en</span>
+    <span><b>日付</b>　2026年12月15日</span>
+  </div>
+</div>
+
+<div class="intro">
+  <h2>LINEにいる方の中から「今まさにお部屋を探している方」だけを見つけ出し、<br>営業ご担当者に直接おつなぎします。</h2>
+</div>
+
+<section>
+  <h2 class="sec">配信の流れ</h2>
+  <p class="lead">2ステップだけです。質問はすべて「ボタンを押すだけ」で、文字入力はお願いしません。</p>
+
+  <!-- STEP 1 -->
+  <div class="step">
+    <div class="no"><b>1</b>最初</div>
+    <div class="body">
+      <h3>全員に、1つだけ質問します</h3>
+      <span class="who">対象：LINE友だち全員</span>
+      <p>年末年始のごあいさつに添えて、ご予定だけをうかがいます。押していただいた答えによって、この先の流れが分かれます。</p>
+
+      <div class="mockrow">
+        <div>
+          <div class="phone">
+            <div class="phone-hd">ラホーム不動産</div>
+            <div class="talk">
+              <div class="row">
+                <div class="ava">ラ</div>
+                <div class="card">
+                  <div class="card-b">本年もありがとうございました🎍
+
+3月のご入居をお考えなら、
+動きはじめるのは1月がヤマ場です。</div>
+                  <div class="card-q">いつ頃のお引っ越しを
+お考えですか？</div>
+                  <div class="opt on">1月中に引っ越したい</div>
+                  <div class="opt on">春までに引っ越したい</div>
+                  <div class="opt">まだ未定</div>
+                  <div class="opt">今は予定がない</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="cap">実際のトーク画面のイメージ</div>
+        </div>
+
+        <div class="branch">
+          <div class="btitle">押した答えで分かれます</div>
+
+          <div class="bitem go">
+            <div class="bchips"><span>1月中に引っ越したい</span><span>春までに引っ越したい</span></div>
+            <div class="barrow">▼　ステップ2へ進みます</div>
+            <div class="bnote">今お探しの方です。この方にだけ、続けてご連絡します。</div>
+          </div>
+
+          <div class="bitem stop">
+            <div class="bchips"><span>まだ未定</span><span>今は予定がない</span></div>
+            <div class="barrow">■　ここで終了します</div>
+            <div class="bnote">押していただいた時点で終了です。これ以上お送りしません。送り続けるとブロックされ、将来お探しになるときにご連絡できなくなるためです。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step hot">
+    <div class="no"><b>2</b>本命</div>
+    <div class="body">
+      <h3>お探しの方にだけ、次のボタンが表示されます</h3>
+      <span class="who">対象：「1月中」「春まで」とお答えいただいた方</span>
+      <p>ここでもボタンを押すだけです。<b>「どんなことをしてほしいか」を選んでいただきます。</b>選ばれた内容に応じて、営業ご担当者がそのままトークでご対応します。</p>
+
+      <div class="mockrow">
+        <div>
+          <div class="phone">
+            <div class="phone-hd">ラホーム不動産</div>
+            <div class="talk">
+              <div class="row">
+                <div class="ava">ラ</div>
+                <div class="card">
+                  <div class="card-b">ありがとうございます！
+1月は物件がいちばん動く時期です。
+
+お部屋探しで手間のかかるところ、
+こちらで引き受けます。</div>
+                  <div class="card-q">どんなことで
+お手伝いできそうですか？</div>
+                  <div class="opt on">気になる物件が空いているか調べてほしい</div>
+                  <div class="opt on">条件に合う物件を探してほしい</div>
+                  <div class="opt on">見積りに不要な費用がないか見てほしい</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="cap">実際のトーク画面のイメージ</div>
+        </div>
+
+        <div class="branch">
+          <div class="btitle">選ばれた内容で、ご対応が決まります</div>
+
+          <div class="bitem go">
+            <div class="bchips"><span>空いているか調べてほしい</span></div>
+            <div class="bnote"><b>物件のURLか画面写真</b>を送っていただく　→　空き状況を確認してご返信</div>
+          </div>
+
+          <div class="bitem go">
+            <div class="bchips"><span>条件に合う物件を探してほしい</span></div>
+            <div class="bnote"><b>エリア・ご予算</b>をトークでうかがう　→　お部屋をご提案</div>
+          </div>
+
+          <div class="bitem go">
+            <div class="bchips"><span>見積りを見てほしい</span></div>
+            <div class="bnote"><b>見積りの写真</b>を送っていただく　→　不要な項目がないか確認してご返信</div>
+          </div>
+
+          <div class="bnote" style="margin-top:14px;color:#86899a">エリアやご予算などの細かいご希望は、ボタンでは選びきれないため<b>この後のトークで直接うかがいます。</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  株式会社O-en ／ 2026年12月15日
+</footer>
+
+</div>
+</body>
+</html>
